@@ -1,5 +1,3 @@
-### Optimistic Concurrency
-
 Eveneum supports optimistic concurrency using Header version and internally utilising Cosmos DB eTag.
 
 Methods that mutate the stream take `expectedVersion` as a parameter and will throw `OptimisticConcurrencyException` if the current version of the stream does not match it.
