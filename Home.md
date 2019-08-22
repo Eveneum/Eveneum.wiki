@@ -17,7 +17,7 @@ await eventStore.WriteToStream(streamId, events);
 await eventStore.CreateSnapshot(streamId, 7, GetSnapshotForVersion(7));
 await eventStore.ReadStream(streamId);
 ```
-Check [Quick Start](../Quick-Start) for more info.
+Check [Quick Start](https://github.com/Eveneum/Eveneum/wiki/Quick-Start) for more info.
 
 ## Project Goals
 
