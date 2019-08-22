@@ -17,11 +17,12 @@ await eventStore.WriteToStream(streamId, events);
 await eventStore.CreateSnapshot(streamId, 7, GetSnapshotForVersion(7));
 await eventStore.ReadStream(streamId);
 ```
-Check [Quick Start](../Quick-Start) for more info
+Check [Quick Start](../Quick-Start) for more info.
 
 ## Project Goals
 
-The aim of the project is to provide a straightforward implementation of Event Store by utilising the features of Azure Cosmos DB. The library benefits from automatic indexing, replication and scalability offered by Cosmos DB. 
+The aim of the project is to provide a straightforward implementation of Event Store by utilising the features of Azure Cosmos DB.  
+The library benefits from automatic indexing, replication and scalability offered by Cosmos DB. 
 
  - Ability to store and read stream of events in a single method call. The library will handle retries and batching,
  - Ability to store and read snapshots, including support for reading a snapshot and only consecutive events,
@@ -33,7 +34,8 @@ The aim of the project is to provide a straightforward implementation of Event S
 
 ### 2.x
 
-Current major version of Eveneum is 2.x. It uses **Cosmos DB SDK 3.x**. This version is actively worked on and should be a default choice for new projects.
+Current major version of Eveneum is 2.x. It uses **Cosmos DB SDK 3.x**. This version is actively worked on and should be a default choice for new projects. 
+ 
 The support for non-partitioned collection in Cosmos DB has been removed from this version, as the non-partitioned collections are being retired from Cosmos DB. If you need to support non-partition collections, please use version 1.x.
 
 ### 1.x
