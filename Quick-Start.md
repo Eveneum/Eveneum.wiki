@@ -25,7 +25,7 @@ When creating Cosmos DB resource, please make sure that you:
 Create a single instance of `Eveneum.EventStore` for each container. In case of a single-tenant application you may use a single container for storing all streams. For multi-tenant scenarios I recommend you physically seperate tenant data by storing each tenant in a seperate container. You will then create a single instance of `EventStore` for each tenant. You can use a single container in multi-tenant application by ensuring stream names are globally unique - one way to achieve it is to include tenant name in stream names.
 
 ```
-IEventStore eventStore = new EventStore(cosmosClient, "<database name>", "<container name>");
+IEventStore eventStore = new EventStore(cosmosClient, "<database>", "<container>");
 ```
 
 I suggest you use `IEventStore` interface in your application instead of referencing `EventStore` class - this will allow for easy mocking / testing. CosmosDB SDK is currently not unit-testing friendly and it is very difficult to mock `CosmosClient` and related classes.
