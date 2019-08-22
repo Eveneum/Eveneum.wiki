@@ -20,7 +20,7 @@ await eventStore.ReadStream(streamId);
 
 ## Project Goals
 
-The aim of the project is to provide a straightforward implementation of Event Store by utilising the features of Azure Cosmos DB. The library will benefit from automatic indexing, replication and scalability offered by Cosmos DB. 
+The aim of the project is to provide a straightforward implementation of Event Store by utilising the features of Azure Cosmos DB. The library benefits from automatic indexing, replication and scalability offered by Cosmos DB. 
 
  - Ability to store and read stream of events in a single method call. The library will handle retries and batching,
  - Ability to store and read snapshots, including support for reading a snapshot and only consecutive events,
