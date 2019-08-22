@@ -1,4 +1,4 @@
-**Eveneum is a simple, developer-friendly Event Store with snaphots, backed by Azure Cosmos DB.**
+**Eveneum is a simple, developer-friendly Event Store with snapshots, backed by Azure Cosmos DB.**
 
 ## Project Goals
 
