@@ -9,7 +9,7 @@ Please follow steps from this [Microsoft Documentation article](https://docs.mic
 
 ## Instalation
 
-Use your favourite package manager to install Eveneum [NuGet package](https://www.nuget.org/packages/Eveneum/).
+Use your favourite package manager to install **Eveneum** [NuGet package](https://www.nuget.org/packages/Eveneum/).
 The current major version 2.x targets *.NET Standard 2.0*.
 
 Make sure you've created Cosmos DB database and collection - Eveneum doesn't create any resources itself, living it to you to configure Cosmos DB as you require: you can use geo-replication, multi-region writes, database provisioned throuput. 
