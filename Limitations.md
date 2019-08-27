@@ -1,0 +1,26 @@
+**Single document** (header/event/snapshot)**: 2MB**  
+**Single stream: 10GB**
+**Number of streams: unlimited**
+
+Current Cosmos DB limits: https://docs.microsoft.com/en-us/azure/cosmos-db/concepts-limits
+
+## Partitioning
+
+Eveneum partitions data by stream (`StreamId` property), following best practices of data partitioning in Cosmos DB. 
+
+Each stream becomes a logical partition in Cosmos DB and events appended will appear in a consistent manner in Cosmos DB Change Feed. Large number of small logical partitions guarantees even distribution among physical partitions and allows for maximum utilization of provisioned throughput.
+
+Current limitation for Cosmos DB physical partitions limit single stream to 10GB and single document to 2MB, which should be plenty in most scenarios.
+
+## Large streams 
+
+If you expect a single stream to grow beyond 10GB, you might consider the following:
+
+1. Are you storing very large payloads?  
+It is a good practice to store large payloads (images / binary data / xml documents) in a different data store (Azure Blob Storage, for example) and only include a link / identifier in the actual event. Cosmos DB is not designed for asset storage and each document (event) is limited to 2MB.
+
+2. Can you redesign your aggregate boundaries?  
+Consider splitting the stream into smaller ones. For example, instead of having a single aggregate that represents the number of available rooms in a hotel, create a smaller aggregate that represents availability for a single day. As time passes, streams that represent past days won't be used.
+
+3. Contact Cosmos DB team (AskCosmosDB@microsoft.com) for a possibility of provisioning larger instances.
+
