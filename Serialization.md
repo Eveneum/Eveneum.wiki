@@ -1,5 +1,7 @@
 Eveneum uses Json.NET to serialize events, snapshots and metadata as JSON. The data is stored in Cosmos DB as fully fledged JSON and not as encoded string. This allows for full indexing and querying capabilities of Cosmos DB to be utilized. 
 
+If you want to customize how the serialization is performed, you can pass a `JsonSerializer` instance to `EventStore` constructor. If not custmized, Eveneum creates a serializer using `JsonSerializer.CreateDefault()`, which will use any global settings you might have already defined.
+
 ### Header
 
 ![Header document in Cosmos DB](images/optimistic-concurrency/header.png)
