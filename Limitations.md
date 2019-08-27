@@ -16,11 +16,11 @@ Current limitation for Cosmos DB physical partitions limit single stream to 10GB
 
 If you expect a single stream to grow beyond 10GB, you might consider the following:
 
-1. Are you storing very large payloads?  
+1. _Are you storing very large payloads?_  
 It is a good practice to store large payloads (images / binary data / xml documents) in a different data store (Azure Blob Storage, for example) and only include a link / identifier in the actual event. Cosmos DB is not designed for asset storage and each document (event) is limited to 2MB.
 
-2. Can you redesign your aggregate boundaries?  
+2. _Can you redesign your aggregate boundaries?_  
 Consider splitting the stream into smaller ones. For example, instead of having a single aggregate that represents the number of available rooms in a hotel, create a smaller aggregate that represents availability for a single day. As time passes, streams that represent past days won't be used.
 
-3. Contact Cosmos DB team (AskCosmosDB@microsoft.com) for a possibility of provisioning larger instances.
+3. _Contact Cosmos DB Team_ (AskCosmosDB@microsoft.com) for a possibility of provisioning larger instances.
 
