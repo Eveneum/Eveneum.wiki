@@ -26,9 +26,9 @@ _Please create a new issue if you require other functionality._
 
 Please note that the main `IEventStore` interface is just a composition of smaller, more specialized interfaces:
 
- - IReadStream, 
- - IWriteToStream, 
- - IDeleteStream, 
- - IManageSnapshots
+ - `IReadStream`, 
+ - `IWriteToStream`, 
+ - `IDeleteStream`, 
+ - `IManageSnapshots`
  
  You are encouraged to take a dependency on the specialized interfaces in your code, as this may limit the impact of any future refactorings and make mocking / stubbing easier. 
