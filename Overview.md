@@ -5,8 +5,9 @@ It means that it will be straightforward for you to replace Eveneum with a diffe
 
 Each event, snapshot and stream header itself can be enriched with your custom metadata, which can be queried against in Cosmos DB directly.
 
-Events / metadata are serialized using Newtonsoft.Json and the serialization can be controlled by providing a custom serializer (`EventStore` constructor) or annotating your classes with Json.NET attributes.  
-As Cosmos DB SDK has removed dependency on Json.NET, and with new Json serializer being introduced in .NET Core, it may be considered to provide extensibility with regards to serializer being used.
+Events / metadata are serialized using Newtonsoft.Json and the serialization can be controlled by providing a custom serializer (`EventStore` constructor) or annotating your classes with Json.NET attributes. As Cosmos DB SDK has removed dependency on Json.NET, and with new Json serializer being introduced in .NET Core, it may be considered to provide extensibility with regards to serializer being used.
+
+Eveneum supports both soft (for Change Feed compatibility) and hard deletes.
 
 ## Functionality
 
