@@ -17,3 +17,32 @@ Header `Body` property (line 9) contains serialized header metadata. You can use
 Event `Body` property (line 9) contains serialized event data. You can query the serialized content in exactly the same way as for Header:
 
 `SELECT * FROM c WHERE c.Body.Version <= 10`
+
+### Custom Type Providers
+
+Version 2.4.0 introduced support for custom type providers. By default, `MetadataType` and `BodyType` properties will contain the Assembly Qualified Name (full type name and assembly name) of the object in corresponding `Metadata` and `Body` properties. This approach assumes that all seralized types will be kept in your source code untacked and will be available during deserialization. 
+
+In order to support easy refactorings (for example, changing event class namespace) you can define a custom provider that will be used by Eveneum to obtain custom identifiers for each type. Implement the following interface:
+
+```
+namespace Eveneum.Serialization
+{
+    public interface ITypeProvider
+    {
+        string GetIdentifierForType(Type type);
+        Type GetTypeForIdentifier(string identifier);
+    }
+}
+```
+
+and provide an instance in `EventStoreOptions`:
+
+```
+var options = new EventStoreOptions
+{
+    TypeProvider = new MyCustomTypeProvider()
+};
+
+IEventStore eventStore = new EventStore(cosmosClient, database, collection, options);
+
+```
