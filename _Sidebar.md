@@ -3,5 +3,5 @@
 **[Overview](https://github.com/Eveneum/Eveneum/wiki/Overview)**  
 **[Limitations](https://github.com/Eveneum/Eveneum/wiki/Limitations)**  
 **[Serialization](https://github.com/Eveneum/Eveneum/wiki/Serialization)**  
-**[Optimistic Concurrency](https://github.com/Eveneum/Eveneum/wiki/Optimistic-Concurrency)**
+**[Optimistic Concurrency](https://github.com/Eveneum/Eveneum/wiki/Optimistic-Concurrency)**  
 **[Updating Cosmos SDK](https://github.com/Eveneum/Eveneum/wiki/Updating-Cosmos-SDK)**
