@@ -7,7 +7,7 @@ You can download the latest version of the emulator from [Microsoft Download Cen
 
 Please follow steps from this [Microsoft Documentation article](https://docs.microsoft.com/en-us/azure/cosmos-db/local-emulator#installation) to install it.
 
-## Instalation
+## Installation
 
 Use your favourite package manager to install **Eveneum** [NuGet package](https://www.nuget.org/packages/Eveneum/).
 The current major version 2.x targets *.NET Standard 2.0*.
@@ -26,6 +26,7 @@ Create a single instance of `Eveneum.EventStore` for each container. In case of 
 
 ```
 IEventStore eventStore = new EventStore(cosmosClient, "<database>", "<container>");
+await eventStore.Initialize();
 ```
 
 I suggest you use `IEventStore` interface in your application instead of referencing `EventStore` class - this will allow for easy mocking / testing. CosmosDB SDK is currently not unit-testing friendly and it is very difficult to mock `CosmosClient` and related classes.
