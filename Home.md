@@ -10,6 +10,7 @@ var containerResponse = await databaseResponse.Database
     .CreateContainerIfNotExistsAsync(new ContainerProperties(collection, "/StreamId"));
 
 IEventStore eventStore = new EventStore(client, database, collection);
+await eventStore.Initialize();
 
 var streamId = Guid.NewGuid().ToString();
 EventData[] events = GetEventsToWrite();
@@ -32,9 +33,9 @@ The library benefits from automatic indexing, replication and scalability offere
 
 ## Major versions
 
-### 2.x
+### 2.x, 3.x
 
-Current major version of Eveneum is 2.x. It uses **Cosmos DB SDK 3.x**. This version is actively worked on and should be a default choice for new projects. 
+Current major version of Eveneum is 3.x. It uses **Cosmos DB SDK 3.x**. This version is actively worked on and should be a default choice for new projects. 
  
 The support for non-partitioned collection in Cosmos DB has been removed from this version, as the non-partitioned collections are being retired from Cosmos DB. If you need to support non-partition collections, please use version 1.x.
 
