@@ -14,16 +14,16 @@ Eveneum supports both soft (for Change Feed compatibility) and hard deletes.
 Currently Eveneum provides the following functionality:
 
 1. Writing to a stream,
-2. Creating a snapshot as of a certain version of a stream,
-3. Deleting snapshots older than of a certain version,
-4. Reading a stream, by returning the latest snapshot and remaining events,
-5. Reading a stream as of a certain version,
-6. Reading a stream from a certain version, 
-7. Reading a stream ignoring any snapshots,
-8. Deleting a whole stream, including all snapshots,
-9. Loading all events stored,
-10. Loading all events matching a certain query.
-
+1. Creating a snapshot as of a certain version of a stream,
+1. Deleting snapshots older than of a certain version,
+1. Reading a stream, by returning the latest snapshot and remaining events,
+1. Reading a stream as of a certain version,
+1. Reading a stream from a certain version, 
+1. Reading a stream ignoring any snapshots,
+1. Deleting a whole stream, including all snapshots,
+1. Loading all events stored,
+1. Loading all events matching a certain query.
+1. Loading all stream headers matching a certain query
 _Please create a new issue if you require other functionality._
 
 Please note that the main `IEventStore` interface is just a composition of smaller, more specialized interfaces:
