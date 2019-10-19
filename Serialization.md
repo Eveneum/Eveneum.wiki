@@ -46,3 +46,7 @@ var options = new EventStoreOptions
 IEventStore eventStore = new EventStore(cosmosClient, database, collection, options);
 
 ```
+
+### Document Serializer
+
+Version 3.3.0 introduced `EveneumDocumentSerializer` and exposed `EveneumDocument`. This allows you to easily deserialize documents stored by Eveneum when using CosmosDB Change Feed or when querying manually.
