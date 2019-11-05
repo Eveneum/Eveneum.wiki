@@ -1,6 +1,6 @@
 **Single document** (header/event/snapshot)**: 2MB**  
 **Single stream: 10GB**  
-**Number of streams: unlimited**
+**Number of streams: unlimited**  
 **Events in transaction: 99**
 
 Current Cosmos DB limits: https://docs.microsoft.com/en-us/azure/cosmos-db/concepts-limits
