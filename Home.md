@@ -33,11 +33,15 @@ The library benefits from automatic indexing, replication and scalability offere
 
 ## Major versions
 
+### 4.x
+
+Current major version of Eveneum is 4.x. It uses **Cosmos DB SDK 3.4.0** and supports transactional writes. This version is actively worked on and should be a default choice for new projects. 
+
 ### 2.x, 3.x
 
-Current major version of Eveneum is 3.x. It uses **Cosmos DB SDK 3.x**. This version is actively worked on and should be a default choice for new projects. 
+Those major versions use **Cosmos DB SDK 3.1.1**. Please consider upgrading to 4.x as there are no breaking changes in API.
  
-The support for non-partitioned collection in Cosmos DB has been removed from this version, as the non-partitioned collections are being retired from Cosmos DB. If you need to support non-partition collections, please use version 1.x.
+The support for non-partitioned collections in Cosmos DB has been removed in version 2.x, as the non-partitioned collections are being retired from Cosmos DB. If you need to support non-partition collections, please use version 1.x.
 
 ### 1.x
 
