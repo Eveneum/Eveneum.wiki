@@ -30,3 +30,35 @@ await eventStore.Initialize();
 ```
 
 I suggest you use `IEventStore` interface in your application instead of referencing `EventStore` class - this will allow for easy mocking / testing. CosmosDB SDK is currently not unit-testing friendly and it is very difficult to mock `CosmosClient` and related classes.
+
+## Options
+
+`EventStore` constructor accepts additional options defined in `EventStoreOptions` class:
+
+```
+public class EventStoreOptions
+{
+    public DeleteMode DeleteMode { get; set; } = DeleteMode.SoftDelete;
+    public byte BatchSize { get; set; } = 100;
+    public JsonSerializer JsonSerializer { get; set; } = JsonSerializer.CreateDefault();
+    public ITypeProvider TypeProvider { get; set; } = new PlatformTypeProvider();
+}
+```
+
+#### Delete Mode
+
+The default `SoftDelete` mode will only set `Deleted` property on each document to `true` without actually deleting the document. This allows you to 'undelete' the documents manually and process them in Change Feed.
+
+'HardDelete' mode will physically delete each document
+
+#### Batch Size
+
+Cosmos DB transactional batch feature has a limit of 100 operations in each batch. It is suggested to leave the batch size at this maximum value. The only reason to lower it may be to avoid 'Request too large' errors when storing many large events. 
+
+#### JSON Serializer
+
+You can customize the way body and metadata is serialized by providing own `JsonSerializer` instance that is configured accoring to your needs. 
+
+#### Type Provider
+
+See [Serialization](https://github.com/Eveneum/Eveneum/wiki/Serialization#custom-type-providers) page for details about custom type providers.
