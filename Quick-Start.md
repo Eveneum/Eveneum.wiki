@@ -66,4 +66,4 @@ See [Serialization](https://github.com/Eveneum/Eveneum/wiki/Serialization#custom
 
 #### Ignore Missing Types
 
-See [Serialization](https://github.com/Eveneum/Eveneum/wiki/Serialization#ignore-missing-types) page for details about handling deserialization errros.
+See [Serialization](https://github.com/Eveneum/Eveneum/wiki/Serialization#ignoring-missing-types) page for details about handling deserialization errros.
