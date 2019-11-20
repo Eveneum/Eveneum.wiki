@@ -42,6 +42,7 @@ public class EventStoreOptions
     public byte BatchSize { get; set; } = 100;
     public JsonSerializer JsonSerializer { get; set; } = JsonSerializer.CreateDefault();
     public ITypeProvider TypeProvider { get; set; } = new PlatformTypeProvider();
+    public bool IgnoreMissingTypes { get; set; } = false;
 }
 ```
 
@@ -57,8 +58,12 @@ Cosmos DB transactional batch feature has a limit of 100 operations in each batc
 
 #### JSON Serializer
 
-You can customize the way body and metadata is serialized by providing own `JsonSerializer` instance that is configured accoring to your needs. 
+You can customize the way body and metadata is serialized by providing own `JsonSerializer` instance that is configured according to your needs. 
 
 #### Type Provider
 
 See [Serialization](https://github.com/Eveneum/Eveneum/wiki/Serialization#custom-type-providers) page for details about custom type providers.
+
+#### Ignore Missing Types
+
+See [Serialization](https://github.com/Eveneum/Eveneum/wiki/Serialization#ignore-missing-types) page for details about handling deserialization errros.
