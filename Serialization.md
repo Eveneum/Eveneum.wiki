@@ -50,3 +50,9 @@ IEventStore eventStore = new EventStore(cosmosClient, database, collection, opti
 ### Document Serializer
 
 Version 3.3.0 introduced `EveneumDocumentSerializer` and exposed `EveneumDocument`. This allows you to easily deserialize documents stored by Eveneum when using CosmosDB Change Feed or when querying manually.
+
+### Ignoring Missing Types
+
+Version 4.1.0 added support for ignoring missing types during deserialization. This may be useful during development when switching between branches that introduce new events. When `EventStoreOptions.IgnoreMissingTypes` is set to true, document serializer won't throw `TypeNotFoundException` and set the related property to `null` instead. 
+
+`IgnoreMissingTypes` is set to `false` by default. It is discouraged to set it to `true` in production environment.
