@@ -1,5 +1,5 @@
 **Single document** (header/event/snapshot)**: 2MB**  
-**Single stream: 10GB**  
+**Single stream: 20GB**  
 **Number of streams: unlimited**  
 **Events in transaction: 99**
 
@@ -11,7 +11,7 @@ Eveneum partitions data by stream (`StreamId` property), following best practice
 
 Each stream becomes a logical partition in Cosmos DB and events appended will appear in a consistent manner in Cosmos DB Change Feed. Large number of small logical partitions guarantees even distribution among physical partitions and allows for maximum utilization of provisioned throughput.
 
-Current limitation for Cosmos DB physical partitions limit single stream to 10GB and single document to 2MB, which should be plenty in most scenarios.
+Current limitation for Cosmos DB physical partitions limit single stream to 20GB and single document to 2MB, which should be plenty in most scenarios.
 
 ## Transactional writes
 
