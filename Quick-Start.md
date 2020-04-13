@@ -50,7 +50,7 @@ public class EventStoreOptions
 
 The default `SoftDelete` mode will only set `Deleted` property on each document to `true` without actually deleting the document. This allows you to 'undelete' the documents manually and process them in Change Feed.
 
-'HardDelete' mode will physically delete each document
+'HardDelete' mode will physically delete each document.
 
 #### Batch Size
 
