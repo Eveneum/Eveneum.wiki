@@ -21,10 +21,18 @@ After adding a reference to [Eveneum.ApplicationInsights](https://www.nuget.org/
 
 2. In code:
 ```
+// .Net Framework
 protected void Application_Start()
 {
     // ...
-    TelemetryConfiguration.Active.TelemetryInitializers.Add(new Eveneum.ApplicationInsights.EveneumTelemetryInitializer());
+    TelemetryConfiguration.Active.TelemetryInitializers.Add(
+        new Eveneum.ApplicationInsights.EveneumTelemetryInitializer());
+}
+
+// .Net Core
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddSingleton<ITelemetryInitializer, Eveneum.ApplicationInsights.EveneumTelemetryInitializer>();
 }
 ```
 
