@@ -24,6 +24,7 @@ Currently Eveneum provides the following functionality:
 1. Loading all events stored,
 1. Loading all events matching a certain query.
 1. Loading all stream headers matching a certain query
+
 _Please create a new issue if you require other functionality._
 
 Please note that the main `IEventStore` interface is just a composition of smaller, more specialized interfaces:
