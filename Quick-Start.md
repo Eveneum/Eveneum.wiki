@@ -50,7 +50,9 @@ public class EventStoreOptions
 
 The default `SoftDelete` mode will only set `Deleted` property on each document to `true` without actually deleting the document. This allows you to 'undelete' the documents manually and process them in Change Feed.
 
-'HardDelete' mode will physically delete each document.
+`TtlDelete` will soft-delete each document document just like the `SoftDelete` mode would, but will also set the TTL property on each document to the value of `StreamTimeToLiveAfterDelete` from options. Cosmos DB will than physically delete the documents after time to live expires.
+
+`HardDelete` mode will physically delete each document.
 
 #### Batch Size
 
