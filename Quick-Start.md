@@ -43,6 +43,7 @@ public class EventStoreOptions
     public JsonSerializer JsonSerializer { get; set; } = JsonSerializer.CreateDefault();
     public ITypeProvider TypeProvider { get; set; } = new PlatformTypeProvider();
     public bool IgnoreMissingTypes { get; set; } = false;
+    public TimeSpan StreamTimeToLiveAfterDelete { get; set; } = TimeSpan.FromHours(24);
 }
 ```
 
