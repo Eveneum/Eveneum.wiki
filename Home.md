@@ -34,9 +34,9 @@ The library benefits from automatic indexing, replication and scalability offere
 
 ## Major versions
 
-### 4.x
+### 4.x, 5.x, 6.x
 
-Current major version of Eveneum is 4.x. It uses **Cosmos DB SDK 3.4.0** and supports transactional writes. This version is actively worked on and should be a default choice for new projects. 
+Current major version of Eveneum is 6.x. It uses **Cosmos DB SDK 3.4.0** and supports transactional writes. This version is actively worked on and should be a default choice for new projects. 
 
 ### 2.x, 3.x
 
