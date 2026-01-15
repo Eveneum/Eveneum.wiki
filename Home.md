@@ -34,6 +34,30 @@ The library benefits from automatic indexing, replication and scalability offere
 
 ## Major versions
 
+### 7.x (currently in preview)
+
+Introduces support for System.Text.Json serializer. Newtonsoft Json.NET has been extracted to a separate nuget package (Eveneum.NewtonsoftJson).
+There are breaking changes to the initialization of EventStore:
+
+```
+IEventStore eventStore = new EventStore(client, database, collection);
+```
+is replaced by
+
+```
+// System Text Json
+var persistence = new Eveneum.Persistence.CosmosPersistence<Eveneum.Documents.EveneumDocument>(client, database, collection);
+IEventStore eventStore = new EventStore(persistence, options);
+
+// Newtonsoft Json.Net
+var persistence = new Eveneum.Persistence.CosmosPersistence<Eveneum.NewtonsoftJson.Documents.NewtonsoftJsonEveneumDocument>(client, database, collection);
+IEventStore eventStore = new EventStore(persistence, options);
+```
+
+There is no need to migrate existing data, and it is possible to switch from Json.NET to STJ serialization transparently by defining correct serialization options.
+
+Please report any issues / comments under this ticket: https://github.com/Eveneum/Eveneum/issues/34
+
 ### 4.x, 5.x, 6.x
 
 Current major version of Eveneum is 6.x. It uses **Cosmos DB SDK 3.35.4** and supports transactional writes. This version is actively worked on and should be a default choice for new projects. 
